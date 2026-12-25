@@ -12,7 +12,7 @@ return data;
 }
 CANMessage::CANMessage(uint16_t id, uint8_t dlc, const std::array<uint8_t, 8> &data){
 if (id>0x7FF){
-throw std::invalid_argument("Invalid CAN ID: must be <= 0x7FF");//test için gemini 
+throw std::invalid_argument("Invalid CAN ID: must be <= 0x7FF");
 }
 else if (dlc>8){
 throw std::invalid_argument("Invalid CAN DLC: must be <= 8");
