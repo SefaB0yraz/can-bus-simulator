@@ -7,15 +7,22 @@ void CANBus::connectECU(ECU* ecu){
         ecus.push_back(ecu);}
 }
 void CANBus::sendMessage(const CANMessage& msg){
-    messageQueue.push(msg);
+    messageQueue.push_back(msg);
+    
 
 }
 void CANBus::processNextMessage(){
     if (messageQueue.empty()){return;}
-    CANMessage msg=messageQueue.front();
-    messageQueue.pop();
+    size_t winnerIndex = 0;
+    for (size_t i = 1; i < messageQueue.size(); i++){
+        if (messageQueue[i].getId() < messageQueue[winnerIndex].getId()){
+        winnerIndex = i;
+        }
+    }
+    CANMessage winnerMessage = messageQueue[winnerIndex];
+    messageQueue.erase(messageQueue.begin() + winnerIndex);
     for (ECU* ecu: ecus){
-        ecu->receiveMessage(msg);
+        ecu->receiveMessage(winnerMessage);
     }
 
 }
