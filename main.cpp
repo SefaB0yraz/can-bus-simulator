@@ -2,25 +2,37 @@
 #include <stdexcept>
 #include "CANMessage.h"
 #include "ECU.h"
+#include "CANBus.h"
+
 using namespace std;
 int main(){
-uint16_t id = 0x100;
-uint8_t dlc = 2;
-std::array<uint8_t, 8> data = {0x12, 0x34};
+    
+    uint8_t dlc = 2;
+    std::array<uint8_t, 8> data = {0x12, 0x34};
 
-ECU telemetry("Telemetry ECU");
-ECU power("Power ECU");
-power.addFilter(0x300);
+    ECU telemetry("Telemetry ECU");
+    ECU power("Power ECU");
+    ECU flight("Flight ECU");
+    ECU navigation("Navigation ECU");
+    CANBus bus; 
 
-CANMessage message(id, dlc, data);
-cout << "ID: " << hex << message.getId() << endl;
-try {
-    CANMessage bozukMesaj(0x800, 2, data); // 0x800 > 0x7FF olduğu için throw fırlatır
-} catch (const invalid_argument& e) {
-    cout << "Hata yakalandi: " << e.what() <<endl;
-}
+    bus.connectECU(&telemetry);
+    bus.connectECU(&power);
+    bus.connectECU(&flight);
+    bus.connectECU(&navigation);
 
-telemetry.receiveMessage(message);
-power.receiveMessage(message);
+    power.addFilter(0x300);
+    telemetry.addFilter(0x100);
+    CANMessage msg1(0x100, dlc, data);
+    CANMessage msg2(0x300, dlc, data);
+    CANMessage msg3(0x400, dlc, data);
+
+    bus.sendMessage(msg1);
+    bus.sendMessage(msg2);
+    bus.sendMessage(msg3);
+    bus.processAllMessages();
+
+
+
 
 }
