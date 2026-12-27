@@ -24,6 +24,7 @@ void CANBus::processNextMessage(){
     for (ECU* ecu: ecus){
         ecu->receiveMessage(winnerMessage);
     }
+    messageHistory.push_back(winnerMessage);
 
 }
 
@@ -31,4 +32,22 @@ void CANBus::processAllMessages(){
     while (!messageQueue.empty()){
         processNextMessage();
     }
+}
+
+
+void CANBus::printMessageHistory() const{
+    if (messageHistory.empty()){
+        cout<<"[CAN BUS] No messages transmitted."<<endl;
+        return;
+    }
+
+    cout << "[CAN BUS] Message History:" << endl;
+    for (size_t i=0; i< messageHistory.size(); i++){
+        cout << (i + 1) << ") ID: 0x" << hex << messageHistory[i].getId()
+             <<dec<<" | DLC: " << static_cast<int>(messageHistory[i].getDlc()) << " | Data: "
+             << endl;
+        
+    
+    }
+
 }

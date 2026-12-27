@@ -31,6 +31,7 @@ int main(){
     bus.sendMessage(msg2);
     bus.sendMessage(msg3);
     bus.processAllMessages();
+    bus.printMessageHistory();
 
 
 
