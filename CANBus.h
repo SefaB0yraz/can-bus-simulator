@@ -13,7 +13,7 @@ class CANBus {
 
     public:
     void connectECU(ECU* ecu);
-    void sendMessage(const CANMessage& msg);
+    void queueMessage(const CANMessage& msg);
     void processNextMessage();
     void processAllMessages();
     void printMessageHistory() const;

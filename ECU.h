@@ -16,8 +16,8 @@ class ECU{
 
     void addFilter(uint16_t id);
     bool acceptsMessage(uint16_t id) const;
-    void receiveMessage(const CANMessage& msg) const;
-
+    virtual void receiveMessage(const CANMessage& msg) const;
+    virtual ~ECU() = default;
 
 
 

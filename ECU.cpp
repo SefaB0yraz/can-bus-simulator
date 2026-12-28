@@ -34,10 +34,17 @@ bool ECU::acceptsMessage(uint16_t id) const{
 void ECU::receiveMessage(const CANMessage& msg)const{
     if (acceptsMessage(msg.getId())){
         cout << "["<< name <<"] Message Received: ID 0x"<<hex<< msg.getId()<<dec<<endl;
-    } 
-
-
-
+     
+        if(msg.getId()==0x100){
+        cout<<"[ "<< name <<" ]"<<"Altitude:"<< msg.getData()[0]*256 + msg.getData()[1] << "meters" << endl;
+        cout<<"[ "<< name <<" ]"<<"Airspeed:"<< msg.getData()[2]*256 + msg.getData()[3] << "km/h" << endl;  
+        }
+        else if(msg.getId()==0x300){
+        cout<<"[ "<< name <<" ]"<<"Voltage:"<< msg.getData()[0]*256 + msg.getData()[1] << "mV" << endl;
+        cout<<"[ "<< name <<" ]"<<"Current:"<< msg.getData()[2]*256 + msg.getData()[3] << "mA" << endl;  
+        }
+    }
 }
+
 
 

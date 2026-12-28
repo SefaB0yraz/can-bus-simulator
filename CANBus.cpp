@@ -6,7 +6,7 @@ void CANBus::connectECU(ECU* ecu){
     if (ecu!=nullptr){
         ecus.push_back(ecu);}
 }
-void CANBus::sendMessage(const CANMessage& msg){
+void CANBus::queueMessage(const CANMessage& msg){
     messageQueue.push_back(msg);
     
 
@@ -46,8 +46,6 @@ void CANBus::printMessageHistory() const{
         cout << (i + 1) << ") ID: 0x" << hex << messageHistory[i].getId()
              <<dec<<" | DLC: " << static_cast<int>(messageHistory[i].getDlc()) << " | Data: "
              << endl;
-        
-    
     }
 
 }
